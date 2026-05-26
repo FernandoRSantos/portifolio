@@ -1,0 +1,283 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --font-magic: 'Cinzel', serif;
+  --font-magic-dec: 'Cinzel Decorative', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-serif: 'Lora', serif;
+
+  /* Hufflepuff Colors */
+  --bg-primary: #0e0d0c; /* Deep warm black/charcoal */
+  --bg-secondary: #171512; /* Secondary dark brown/charcoal */
+  --bg-card: rgba(26, 24, 21, 0.7);
+  --color-gold: #f3c23c; /* Bright Hufflepuff Gold */
+  --color-gold-dark: #b88a18; /* Brass Gold */
+  --color-gold-glow: rgba(243, 194, 60, 0.35);
+  --color-text-light: #f5f4f0; /* Cream white */
+  --color-text-muted: #aba296; /* Muted warm grey */
+  --color-accent-green: #2a5a3b; /* Herbology green */
+  --color-patronus: #aae0f5; /* Ethereal silver-blue */
+  --color-patronus-glow: rgba(170, 224, 245, 0.4);
+  --color-border: rgba(243, 194, 60, 0.2);
+
+  --transition-magic: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --glow-shadow: 0 0 20px var(--color-gold-glow);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  --border-radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--color-text-light);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* Custom Scrollbar - Magical Parchment / Wood style */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold-dark);
+  border: 2px solid var(--bg-primary);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+  box-shadow: 0 0 10px var(--color-gold);
+}
+
+/* Heading Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-magic);
+  letter-spacing: 0.05em;
+  color: var(--color-text-light);
+}
+
+/* Global Animations */
+@keyframes magicFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes magicPulse {
+  0%, 100% {
+    box-shadow: 0 0 15px var(--color-gold-glow);
+    border-color: rgba(243, 194, 60, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(243, 194, 60, 0.55);
+    border-color: rgba(243, 194, 60, 0.6);
+  }
+}
+
+@keyframes sparkGlow {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes pageOpen {
+  from {
+    transform: rotateY(-30deg) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes owlFly {
+  0% {
+    transform: translate(-100px, 100px) scale(0.5) rotate(15deg);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(120vw, -120vh) scale(1.5) rotate(-15deg);
+    opacity: 0;
+  }
+}
+
+/* Utility Classes */
+.glow-text {
+  color: var(--color-gold);
+  text-shadow: 0 0 8px rgba(243, 194, 60, 0.6);
+}
+
+.float-animation {
+  animation: magicFloat 6s ease-in-out infinite;
+}
+
+.hufflepuff-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  box-shadow: var(--glass-shadow);
+  transition: var(--transition-magic);
+}
+
+.hufflepuff-card:hover {
+  border-color: var(--color-gold);
+  box-shadow: var(--glow-shadow), var(--glass-shadow);
+  transform: translateY(-4px);
+}
+
+.parchment-container {
+  background-color: #f2e6d0;
+  background-image: radial-gradient(circle, rgba(0,0,0,0.03) 0%, rgba(0,0,0,0.08) 100%);
+  color: #2b2214;
+  border: 2px solid #dcd1ba;
+  box-shadow: 
+    0 10px 30px rgba(0,0,0,0.3),
+    inset 0 0 40px rgba(139,94,26,0.15);
+  border-radius: 4px;
+  position: relative;
+}
+
+.parchment-container h1, 
+.parchment-container h2, 
+.parchment-container h3, 
+.parchment-container h4 {
+  color: #3b2c15;
+}
+
+/* Magic Buttons */
+.magic-btn {
+  font-family: var(--font-magic);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 0.8rem 1.8rem;
+  background: linear-gradient(135deg, var(--color-gold-dark), var(--color-gold));
+  color: var(--bg-primary);
+  border: 1px solid var(--color-gold);
+  border-radius: 30px;
+  cursor: pointer;
+  outline: none;
+  transition: var(--transition-magic);
+  box-shadow: 0 4px 15px rgba(243, 194, 60, 0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.magic-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px var(--color-gold-glow);
+  background: linear-gradient(135deg, var(--color-gold), #ffe596);
+}
+
+.magic-btn-outline {
+  font-family: var(--font-magic);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  padding: 0.8rem 1.8rem;
+  background: transparent;
+  color: var(--color-gold);
+  border: 1px solid var(--color-gold-dark);
+  border-radius: 30px;
+  cursor: pointer;
+  transition: var(--transition-magic);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.magic-btn-outline:hover {
+  background: rgba(243, 194, 60, 0.1);
+  border-color: var(--color-gold);
+  box-shadow: 0 0 15px rgba(243, 194, 60, 0.2);
+  color: var(--color-text-light);
+  transform: translateY(-2px);
+}
+
+/* Magic Glowing Light (Lumos effect cursor) */
+.lumos-flashlight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: multiply;
+  background: radial-gradient(
+    circle 200px at var(--mouse-x, 0px) var(--mouse-y, 0px),
+    transparent 100%,
+    rgba(0, 0, 0, 0.85) 100%
+  );
+  transition: opacity 0.3s ease;
+}
+
+/* Section Dividers */
+.magical-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4rem 0;
+  position: relative;
+}
+
+.magical-divider::before,
+.magical-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-border), transparent);
+}
+
+.magical-divider svg {
+  color: var(--color-gold);
+  margin: 0 1rem;
+  filter: drop-shadow(0 0 5px var(--color-gold));
+}
+
+/* Fade in Scroll Animations helper class */
+.reveal {
+  position: relative;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
